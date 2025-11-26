@@ -2,13 +2,66 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>AB Designs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inhouse Studio</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <h1>Hello from AB Designs!</h1>
-  <p>This is your starter project.</p>
+<body class="light-theme">
+  <header class="app-header">
+    <div class="brand">Inhouse Studio</div>
+    <p class="tagline">Draw ideas fast with your team-friendly palette</p>
+  </header>
+
+  <main class="app-shell">
+    <section class="controls">
+      <div class="control-group">
+        <label for="color-picker">Brush color</label>
+        <div class="inline-controls">
+          <input type="color" id="color-picker" aria-label="Brush color" value="#0f172a">
+          <div class="swatches" aria-label="Quick color swatches">
+            <button class="swatch" data-color="#0f172a" title="Midnight"></button>
+            <button class="swatch" data-color="#2563eb" title="Sky"></button>
+            <button class="swatch" data-color="#e11d48" title="Rose"></button>
+            <button class="swatch" data-color="#f59e0b" title="Amber"></button>
+            <button class="swatch" data-color="#10b981" title="Emerald"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="brush-size">Brush size <span id="brush-size-value">6px</span></label>
+        <input type="range" id="brush-size" min="2" max="30" value="6">
+      </div>
+
+      <div class="control-group tool-buttons" role="group" aria-label="Tools">
+        <button class="tool active" data-tool="pen">✏️ Pen</button>
+        <button class="tool" data-tool="eraser">🧽 Eraser</button>
+      </div>
+
+      <div class="control-group theme-picker">
+        <label for="theme-selector">Theme</label>
+        <select id="theme-selector" aria-label="Theme selector">
+          <option value="light" selected>Daylight</option>
+          <option value="dark">Midnight</option>
+          <option value="pastel">Pastel</option>
+          <option value="slate">Slate</option>
+        </select>
+      </div>
+
+      <div class="control-group actions">
+        <button id="clear-canvas" class="ghost">Clear</button>
+        <button id="save-canvas" class="primary">Save PNG</button>
+      </div>
+    </section>
+
+    <section class="canvas-panel">
+      <div class="canvas-frame">
+        <canvas id="canvas" width="960" height="600" aria-label="Drawing canvas"></canvas>
+      </div>
+      <p class="hint">Tip: use your mouse or touch to sketch. Switch to the eraser to tidy up lines.</p>
+    </section>
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>
-
